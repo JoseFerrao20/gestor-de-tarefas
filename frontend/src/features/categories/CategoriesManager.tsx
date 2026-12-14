@@ -41,7 +41,7 @@ function CategoryRow({ category }: { category: Category }) {
           clearTimeout(colorTimer.current);
           colorTimer.current = setTimeout(() => save({ color: next }), 400);
         }}
-        className="h-8 w-8 cursor-pointer rounded border border-slate-300"
+        className="h-8 w-8 shrink-0 cursor-pointer rounded border border-slate-300"
       />
       <input
         aria-label={t("categories.nameFor", { name: category.name })}
@@ -53,7 +53,7 @@ function CategoryRow({ category }: { category: Category }) {
           if (!trimmed) setName(category.name);
           else if (trimmed !== category.name) save({ name: trimmed });
         }}
-        className="flex-1 rounded-md border border-transparent px-2 py-1 text-sm hover:border-slate-300 focus:border-indigo-500 focus:outline-none"
+        className="min-w-0 flex-1 rounded-md border border-transparent px-2 py-1 text-sm hover:border-slate-300 focus:border-indigo-500 focus:outline-none"
       />
       <Button
         variant="ghost"
@@ -113,7 +113,7 @@ export function CategoriesManager() {
           aria-label={t("categories.newColor")}
           value={color}
           onChange={(e) => setColor(e.target.value)}
-          className="h-8 w-8 cursor-pointer rounded border border-slate-300"
+          className="h-8 w-8 shrink-0 cursor-pointer rounded border border-slate-300"
         />
         <input
           aria-label={t("categories.newName")}
@@ -121,7 +121,7 @@ export function CategoriesManager() {
           value={name}
           maxLength={50}
           onChange={(e) => setName(e.target.value)}
-          className="flex-1 rounded-md border border-slate-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none"
+          className="min-w-0 flex-1 rounded-md border border-slate-300 px-2 py-1 text-sm focus:border-indigo-500 focus:outline-none"
         />
         <Button type="submit" variant="secondary" disabled={!name.trim() || create.isPending}>
           {t("categories.add")}

@@ -118,13 +118,15 @@ export function CalendarPage() {
   };
 
   const locale = intlLocale();
-  const heading =
+  const title =
     view === "month"
       ? anchor.toLocaleDateString(locale, { month: "long", year: "numeric" })
       : new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).formatRange(
           days[0],
           days[6],
         );
+  // Only the first letter: CSS `capitalize` would also turn "dezembro de 2026" into "Dezembro De 2026".
+  const heading = title.charAt(0).toLocaleUpperCase(locale) + title.slice(1);
   // Jan 1 2024 was a Monday: the 7 weekday names in our Monday-first order.
   const weekdays = Array.from({ length: 7 }, (_, i) =>
     new Date(2024, 0, 1 + i).toLocaleDateString(locale, { weekday: view === "week" ? "long" : "short" }),
@@ -135,7 +137,7 @@ export function CalendarPage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-bold capitalize text-slate-900">{heading}</h1>
+          <h1 className="text-2xl font-bold text-slate-900">{heading}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex rounded-lg bg-slate-200 p-0.5" role="group" aria-label={t("tasks.view")}>
