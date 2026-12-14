@@ -131,7 +131,7 @@ describe("CalendarPage", () => {
   it("speaks Portuguese", async () => {
     await i18n.changeLanguage("pt");
     renderWithProviders(<CalendarPage />, { path: "/calendar" });
-    expect(await screen.findByRole("heading", { name: "maio de 2030" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Maio de 2030" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Mês seguinte" })).toBeInTheDocument();
   });
 });
