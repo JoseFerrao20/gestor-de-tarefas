@@ -1,6 +1,6 @@
 # Gestor de Tarefas
 
-[![CI](https://github.com/JoseFerrao20/my-fullstack-app/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseFerrao20/my-fullstack-app/actions/workflows/ci.yml)
+[![CI](https://github.com/JoseFerrao20/gestor-de-tarefas/actions/workflows/ci.yml/badge.svg)](https://github.com/JoseFerrao20/gestor-de-tarefas/actions/workflows/ci.yml)
 
 Aplicação web full-stack para gerir tarefas pessoais. Cada pessoa tem a sua conta e organiza as tarefas por prazo,
 prioridade, categoria e etiquetas, em lista, quadro Kanban ou calendário. Também pode criar tarefas que se repetem
