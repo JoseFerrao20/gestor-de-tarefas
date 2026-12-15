@@ -198,7 +198,7 @@ echo '/swapfile none swap sw 0 0' >> /etc/fstab
 ```bash
 mkdir -p /opt/taskapp && chown deploy:deploy /opt/taskapp
 su - deploy
-git clone https://github.com/JoseFerrao20/my-fullstack-app.git /opt/taskapp
+git clone https://github.com/JoseFerrao20/gestor-de-tarefas.git /opt/taskapp
 cd /opt/taskapp
 ```
 
@@ -217,7 +217,7 @@ cat >> ~/.ssh/config <<'EOF'
 Host github.com
   IdentityFile ~/.ssh/github
 EOF
-git clone git@github.com:JoseFerrao20/my-fullstack-app.git /opt/taskapp
+git clone git@github.com:JoseFerrao20/gestor-de-tarefas.git /opt/taskapp
 ```
 
 ## 4. Configurar o email (Brevo)
